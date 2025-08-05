@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class WeaponScript : MonoBehaviour
 {
-    
+    public int AmmoCount = 999;
     [SerializeField] float bulletForce = 10f;
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] GameObject ejectPrefb;
@@ -23,6 +23,7 @@ public class WeaponScript : MonoBehaviour
 
     public void Shoot()
     {
+        if (AmmoCount <= 0) return;
         shootSoundSource.PlayOneShot(shootSound);
         GameObject bullet = Instantiate(bulletPrefab,shootORigon.transform.position,Quaternion.FromToRotation(Vector3.forward,shootORigon.transform.forward));
         bullet.GetComponent<Rigidbody>().AddForce(shootORigon.transform.forward * bulletForce,ForceMode.Impulse);
@@ -31,7 +32,7 @@ public class WeaponScript : MonoBehaviour
         GameObject cartridge = Instantiate(ejectPrefb, ejectOrigion.transform.position, Quaternion.FromToRotation(Vector3.forward, ejectOrigion.transform.right));
         cartridge.GetComponent<Rigidbody>().AddForce(ejectOrigion.transform.right * 1,ForceMode.Impulse);
         Destroy(cartridge, 15f);
-
+        AmmoCount--;
         
     }
 }
